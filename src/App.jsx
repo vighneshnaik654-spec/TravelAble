@@ -11,7 +11,7 @@ import Auth from "./pages/Auth";
 export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
-      <a href="#main" className="sr-only focus:not-sr-only p-2 bg-teal-700 text-white">Skip to content</a>
+      <a href="#main" className="sr-only focus:not-sr-only p-2 bg-teal-500 text-white">Skip to content</a>
       <Navbar />
       <main id="main" className="flex-1">
         <Routes>

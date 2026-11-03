@@ -3,289 +3,108 @@
 const A = (...k) => Object.fromEntries(k.map((x) => [x, true]));
 const d = (o) => ({ demo: true, images: [], ...o });
 export const destinations = [
-  d({ id: "mysore-palace", name: "Mysore Palace", city: "Mysuru", state: "Karnataka", region: "South", category: "Heritage", description: "Historic royal palace and major Mysuru landmark.", location: { latitude: 12.3052, longitude: 76.6552 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "accessibleParking", "audioAssistance") }),
+ d({ id: "mysore-palace", name: "Mysore Palace", city: "Mysuru", state: "Karnataka", region: "South", category: "Heritage", description: "Historic royal palace and major Mysuru landmark.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_palace%2C_karnataka.jpg"], location:{ latitude:12.3052, longitude:76.6552 }, accessibility:A("wheelchair","ramps","accessibleToilet","accessibleParking","audioAssistance") }),
 
-d({ id: "taj-mahal", name: "Taj Mahal", city: "Agra", state: "Uttar Pradesh", region: "North", category: "Historical", description: "Iconic white marble mausoleum and UNESCO World Heritage Site.", location: { latitude: 27.1751, longitude: 78.0421 }, accessibility: A("wheelchair", "ramps", "accessibleParking", "assistanceStaff") }),
+d({ id: "taj-mahal", name: "Taj Mahal", city: "Agra", state: "Uttar Pradesh", region: "North", category: "Historical", description: "Iconic white marble mausoleum and UNESCO World Heritage Site.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/The%20Taj%20Mahal%20.jpg"], location:{ latitude:27.1751, longitude:78.0421 }, accessibility:A("wheelchair","ramps","accessibleParking","assistanceStaff") }),
 
-d({ id: "marina-beach", name: "Marina Beach", city: "Chennai", state: "Tamil Nadu", region: "South", category: "Beaches", description: "Long urban beach along the Bay of Bengal.", location: { latitude: 13.0500, longitude: 80.2824 }, accessibility: A("wheelchair", "stepFreeAccess", "accessibleParking") }),
+d({ id: "red-fort", name: "Red Fort", city: "Delhi", state: "Delhi", region: "North", category: "Heritage", description: "Historic Mughal-era fort complex in Old Delhi.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Red-Fort.jpg"], location:{ latitude:28.6562, longitude:77.2410 }, accessibility:A("wheelchair","ramps","accessibleParking","assistanceStaff") }),
 
-d({ id: "hawa-mahal", name: "Hawa Mahal", city: "Jaipur", state: "Rajasthan", region: "West", category: "Heritage", description: "Famous pink sandstone palace facade.", location: { latitude: 26.9239, longitude: 75.8267 }, accessibility: A("accessibleToilet", "assistanceStaff") }),
+d({ id: "qutub-minar", name: "Qutub Minar", city: "Delhi", state: "Delhi", region: "North", category: "Historical", description: "Historic minaret and UNESCO World Heritage Site.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/The%20Qutb%20Minar.jpg"], location:{ latitude:28.5245, longitude:77.1855 }, accessibility:A("wheelchair","accessibleParking","assistanceStaff") }),
 
-d({ id: "alleppey-backwaters", name: "Alleppey Backwaters", city: "Alappuzha", state: "Kerala", region: "South", category: "Nature", description: "Scenic network of canals, lagoons and houseboat routes.", location: { latitude: 9.4981, longitude: 76.3388 }, accessibility: A("wheelchair", "ramps", "assistanceStaff", "stepFreeAccess") }),
+d({ id: "india-gate", name: "India Gate", city: "Delhi", state: "Delhi", region: "North", category: "Landmark", description: "War memorial and prominent Delhi landmark.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/India%20Gate%20%28Delhi%29.jpg"], location:{ latitude:28.6129, longitude:77.2295 }, accessibility:A("wheelchair","stepFreeAccess","accessibleParking") }),
 
-d({ id: "red-fort", name: "Red Fort", city: "Delhi", state: "Delhi", region: "North", category: "Heritage", description: "Historic Mughal-era fort complex in Old Delhi.", location: { latitude: 28.6562, longitude: 77.2410 }, accessibility: A("wheelchair", "ramps", "accessibleParking", "assistanceStaff") }),
+d({ id: "golden-temple", name: "Golden Temple", city: "Amritsar", state: "Punjab", region: "North", category: "Religious", description: "Famous Sikh gurdwara surrounded by the Amrit Sarovar.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Golden%20Temple.jpg"], location:{ latitude:31.6200, longitude:74.8765 }, accessibility:A("wheelchair","ramps","assistanceStaff","stepFreeAccess") }),
 
-d({ id: "qutub-minar", name: "Qutub Minar", city: "Delhi", state: "Delhi", region: "North", category: "Historical", description: "Historic minaret and UNESCO World Heritage Site.", location: { latitude: 28.5245, longitude: 77.1855 }, accessibility: A("wheelchair", "accessibleParking", "assistanceStaff") }),
+d({ id: "gateway-of-india", name: "Gateway of India", city: "Mumbai", state: "Maharashtra", region: "West", category: "Landmark", description: "Iconic waterfront monument overlooking Mumbai Harbour.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Gateway%20of%20India%2C%20Mumbai%2C%20India.jpg"], location:{ latitude:18.9220, longitude:72.8347 }, accessibility:A("wheelchair","stepFreeAccess","accessibleParking") }),
 
-d({ id: "india-gate", name: "India Gate", city: "Delhi", state: "Delhi", region: "North", category: "Landmark", description: "War memorial and prominent Delhi landmark.", location: { latitude: 28.6129, longitude: 77.2295 }, accessibility: A("wheelchair", "stepFreeAccess", "accessibleParking") }),
+d({ id: "marine-drive", name: "Marine Drive", city: "Mumbai", state: "Maharashtra", region: "West", category: "Landmark", description: "Famous curved seaside boulevard along Mumbai's coast.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Marine%20Drive%2C%20Mumbai%20at%20Night.jpg"], location:{ latitude:18.9431, longitude:72.8235 }, accessibility:A("wheelchair","stepFreeAccess","accessibleParking") }),
 
-d({ id: "golden-temple", name: "Golden Temple", city: "Amritsar", state: "Punjab", region: "North", category: "Religious", description: "Famous Sikh gurdwara surrounded by the Amrit Sarovar.", location: { latitude: 31.6200, longitude: 74.8765 }, accessibility: A("wheelchair", "ramps", "assistanceStaff", "stepFreeAccess") }),
+d({ id: "csmt", name: "Chhatrapati Shivaji Maharaj Terminus", city: "Mumbai", state: "Maharashtra", region: "West", category: "Heritage", description: "Historic railway terminus and UNESCO World Heritage Site.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Chhatrapati%20Shivaji%20Terminus%2C%20Mumbai.jpg"], location:{ latitude:18.9402, longitude:72.8356 }, accessibility:A("wheelchair","ramps","accessibleToilet","assistanceStaff") }),
 
-d({ id: "jallianwala-bagh", name: "Jallianwala Bagh", city: "Amritsar", state: "Punjab", region: "North", category: "Historical", description: "Historic memorial and public garden in Amritsar.", location: { latitude: 31.6200, longitude: 74.8800 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
+d({ id: "elephanta-caves", name: "Elephanta Caves", city: "Mumbai", state: "Maharashtra", region: "West", category: "Historical", description: "Rock-cut cave temples on Elephanta Island.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Elephanta%20Caves%20in%20Mumbai.jpg"], location:{ latitude:18.9633, longitude:72.9315 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "city-palace-udaipur", name: "City Palace", city: "Udaipur", state: "Rajasthan", region: "West", category: "Heritage", description: "Large palace complex overlooking Lake Pichola.", location: { latitude: 24.5764, longitude: 73.6835 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "ajanta-caves", name: "Ajanta Caves", city: "Aurangabad", state: "Maharashtra", region: "West", category: "Historical", description: "Ancient rock-cut Buddhist caves famous for murals and sculptures.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Ajanta%20Caves.jpg"], location:{ latitude:20.5519, longitude:75.7033 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "amber-fort", name: "Amber Fort", city: "Jaipur", state: "Rajasthan", region: "West", category: "Heritage", description: "Historic hill fort known for Rajput architecture.", location: { latitude: 26.9855, longitude: 75.8513 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "ellora-caves", name: "Ellora Caves", city: "Aurangabad", state: "Maharashtra", region: "West", category: "Historical", description: "Rock-cut caves representing Buddhist, Hindu and Jain traditions.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Ellora%20Caves.jpg"], location:{ latitude:20.0268, longitude:75.1790 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "mehrangarh-fort", name: "Mehrangarh Fort", city: "Jodhpur", state: "Rajasthan", region: "West", category: "Heritage", description: "Massive historic fort overlooking the Blue City.", location: { latitude: 26.2971, longitude: 73.0189 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "hampi", name: "Hampi", city: "Hampi", state: "Karnataka", region: "South", category: "Heritage", description: "Vast historic ruins of the Vijayanagara Empire.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Hampi%2C%20India.jpg"], location:{ latitude:15.3350, longitude:76.4600 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "jaisalmer-fort", name: "Jaisalmer Fort", city: "Jaisalmer", state: "Rajasthan", region: "West", category: "Heritage", description: "Living fort rising from the Thar Desert.", location: { latitude: 26.9124, longitude: 70.9126 }, accessibility: A("assistanceStaff") }),
+d({ id: "virupaksha-temple", name: "Virupaksha Temple", city: "Hampi", state: "Karnataka", region: "South", category: "Religious", description: "Historic temple complex in the Hampi heritage area.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Hampi%2C%20India.jpg"], location:{ latitude:15.3350, longitude:76.4597 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "lake-pichola", name: "Lake Pichola", city: "Udaipur", state: "Rajasthan", region: "West", category: "Nature", description: "Scenic artificial lake surrounded by palaces and hills.", location: { latitude: 24.5726, longitude: 73.6800 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "badami-caves", name: "Badami Caves", city: "Badami", state: "Karnataka", region: "South", category: "Historical", description: "Ancient rock-cut cave temples carved into sandstone cliffs.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Badami%20caves.jpg"], location:{ latitude:15.9186, longitude:75.6760 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "ranthambore", name: "Ranthambore National Park", city: "Sawai Madhopur", state: "Rajasthan", region: "West", category: "Wildlife", description: "Popular wildlife reserve known for its tiger population.", location: { latitude: 26.0173, longitude: 76.5026 }, accessibility: A("assistanceStaff") }),
+d({ id: "gol-gumbaz", name: "Gol Gumbaz", city: "Vijayapura", state: "Karnataka", region: "South", category: "Heritage", description: "Monumental mausoleum famous for its enormous dome and whispering gallery.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Gol%20Gumbaz.jpg"], location:{ latitude:16.8300, longitude:75.7358 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "varanasi-ghats", name: "Varanasi Ghats", city: "Varanasi", state: "Uttar Pradesh", region: "North", category: "Cultural", description: "Historic riverfront ghats along the Ganges.", location: { latitude: 25.3060, longitude: 83.0100 }, accessibility: A("assistanceStaff") }),
+d({ id: "lalbagh", name: "Lalbagh Botanical Garden", city: "Bengaluru", state: "Karnataka", region: "South", category: "Nature", description: "Historic botanical garden known for its diverse plant collections and glasshouse.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Lalbagh%20Bengaluru.jpg"], location:{ latitude:12.9507, longitude:77.5848 }, accessibility:A("wheelchair","ramps","accessibleToilet","accessibleParking") }),
 
-d({ id: "sarnath", name: "Sarnath", city: "Varanasi", state: "Uttar Pradesh", region: "North", category: "Historical", description: "Important Buddhist archaeological and pilgrimage site.", location: { latitude: 25.3810, longitude: 83.0210 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
+d({ id: "nandi-hills", name: "Nandi Hills", city: "Chikkaballapur", state: "Karnataka", region: "South", category: "Nature", description: "Popular hill destination known for sunrise views and scenic landscapes.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Nandi%20Hills%2C%20Bengaluru.jpg"], location:{ latitude:13.3702, longitude:77.6835 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "agra-fort", name: "Agra Fort", city: "Agra", state: "Uttar Pradesh", region: "North", category: "Heritage", description: "Historic red sandstone fort near the Taj Mahal.", location: { latitude: 27.1795, longitude: 78.0211 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "charminar", name: "Charminar", city: "Hyderabad", state: "Telangana", region: "South", category: "Heritage", description: "Historic monument and iconic symbol of Hyderabad.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Charminar%20at%20Hyderabad%20Telangana%20India.jpg"], location:{ latitude:17.3616, longitude:78.4747 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "fatehpur-sikri", name: "Fatehpur Sikri", city: "Fatehpur Sikri", state: "Uttar Pradesh", region: "North", category: "Historical", description: "Historic Mughal city built during the reign of Akbar.", location: { latitude: 27.0945, longitude: 77.6679 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "golconda-fort", name: "Golconda Fort", city: "Hyderabad", state: "Telangana", region: "South", category: "Heritage", description: "Historic fortified citadel associated with the Qutb Shahi dynasty.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Golconda%20Fort%20%2C%20Hyderabad.jpg"], location:{ latitude:17.3833, longitude:78.4011 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "khajuraho", name: "Khajuraho Temples", city: "Khajuraho", state: "Madhya Pradesh", region: "Central", category: "Heritage", description: "Famous group of historic temples with detailed stone carvings.", location: { latitude: 24.8318, longitude: 79.9199 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "ramoji-film-city", name: "Ramoji Film City", city: "Hyderabad", state: "Telangana", region: "South", category: "Entertainment", description: "Large film studio complex and entertainment destination.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Ramoji%20film%20city.jpg"], location:{ latitude:17.2543, longitude:78.6808 }, accessibility:A("wheelchair","ramps","accessibleToilet","assistanceStaff") }),
 
-d({ id: "sanchi-stupa", name: "Sanchi Stupa", city: "Sanchi", state: "Madhya Pradesh", region: "Central", category: "Historical", description: "Ancient Buddhist monument and UNESCO World Heritage Site.", location: { latitude: 23.4793, longitude: 77.7397 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "meenakshi-amman-temple", name: "Meenakshi Amman Temple", city: "Madurai", state: "Tamil Nadu", region: "South", category: "Religious", description: "Historic temple complex famous for its ornate towers and sculptures.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi%20Temple.jpg"], location:{ latitude:9.9195, longitude:78.1193 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "kanha-national-park", name: "Kanha National Park", city: "Mandla", state: "Madhya Pradesh", region: "Central", category: "Wildlife", description: "Large wildlife reserve known for forests and wildlife.", location: { latitude: 22.3345, longitude: 80.6115 }, accessibility: A("assistanceStaff") }),
+d({ id: "marina-beach", name: "Marina Beach", city: "Chennai", state: "Tamil Nadu", region: "South", category: "Beaches", description: "Long urban beach along the Bay of Bengal.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Marina%20beach%2C%20Chennai.jpg"], location:{ latitude:13.0500, longitude:80.2824 }, accessibility:A("wheelchair","stepFreeAccess","accessibleParking") }),
 
-d({ id: "bandhavgarh", name: "Bandhavgarh National Park", city: "Umaria", state: "Madhya Pradesh", region: "Central", category: "Wildlife", description: "Wildlife reserve with forests, hills and historic ruins.", location: { latitude: 23.7276, longitude: 81.0297 }, accessibility: A("assistanceStaff") }),
+d({ id: "shore-temple", name: "Shore Temple", city: "Mahabalipuram", state: "Tamil Nadu", region: "South", category: "Heritage", description: "Historic stone temple overlooking the Bay of Bengal.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Seashore%20Temple%20at%20Mahabalipuram.jpg"], location:{ latitude:12.6169, longitude:80.1920 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "gateway-of-india", name: "Gateway of India", city: "Mumbai", state: "Maharashtra", region: "West", category: "Landmark", description: "Iconic waterfront monument overlooking Mumbai Harbour.", location: { latitude: 18.9220, longitude: 72.8347 }, accessibility: A("wheelchair", "stepFreeAccess", "accessibleParking") }),
+d({ id: "kodaikanal", name: "Kodaikanal", city: "Kodaikanal", state: "Tamil Nadu", region: "South", category: "Hill Station", description: "Scenic hill station known for its lake, forests and cool climate.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Kodaikanal%20photos.jpg"], location:{ latitude:10.2381, longitude:77.4892 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "csmt", name: "Chhatrapati Shivaji Maharaj Terminus", city: "Mumbai", state: "Maharashtra", region: "West", category: "Heritage", description: "Historic railway terminus and UNESCO World Heritage Site.", location: { latitude: 18.9402, longitude: 72.8356 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "assistanceStaff") }),
+d({ id: "kanyakumari", name: "Kanyakumari", city: "Kanyakumari", state: "Tamil Nadu", region: "South", category: "Coastal", description: "Southern coastal destination famous for sunrise and sunset views.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Kanyakumari.jpg"], location:{ latitude:8.0883, longitude:77.5385 }, accessibility:A("wheelchair","stepFreeAccess","assistanceStaff") }),
 
-d({ id: "elephanta-caves", name: "Elephanta Caves", city: "Mumbai", state: "Maharashtra", region: "West", category: "Historical", description: "Rock-cut cave temples on Elephanta Island.", location: { latitude: 18.9633, longitude: 72.9315 }, accessibility: A("assistanceStaff") }),
+d({ id: "ooty", name: "Ooty", city: "Ooty", state: "Tamil Nadu", region: "South", category: "Hill Station", description: "Popular hill station surrounded by tea plantations and mountains.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Ooty%20image.jpg"], location:{ latitude:11.4102, longitude:76.6950 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "marine-drive", name: "Marine Drive", city: "Mumbai", state: "Maharashtra", region: "West", category: "Landmark", description: "Famous curved seaside boulevard along Mumbai's coast.", location: { latitude: 18.9431, longitude: 72.8235 }, accessibility: A("wheelchair", "stepFreeAccess", "accessibleParking") }),
+d({ id: "munnar", name: "Munnar", city: "Munnar", state: "Kerala", region: "South", category: "Hill Station", description: "Hill destination surrounded by tea plantations and mountain scenery.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/MUNNAR.jpg"], location:{ latitude:10.0889, longitude:77.0595 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "aga-khan-palace", name: "Aga Khan Palace", city: "Pune", state: "Maharashtra", region: "West", category: "Heritage", description: "Historic palace associated with India's independence movement.", location: { latitude: 18.5524, longitude: 73.9017 }, accessibility: A("wheelchair", "ramps", "accessibleParking", "assistanceStaff") }),
+d({ id: "alleppey-backwaters", name: "Alleppey Backwaters", city: "Alappuzha", state: "Kerala", region: "South", category: "Nature", description: "Scenic network of canals, lagoons and houseboat routes.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Alappuzha%20Houseboats.jpg"], location:{ latitude:9.4981, longitude:76.3388 }, accessibility:A("wheelchair","ramps","assistanceStaff","stepFreeAccess") }),
 
-d({ id: "ajanta-caves", name: "Ajanta Caves", city: "Aurangabad", state: "Maharashtra", region: "West", category: "Historical", description: "Ancient rock-cut Buddhist caves with murals and sculptures.", location: { latitude: 20.5519, longitude: 75.7033 }, accessibility: A("assistanceStaff") }),
+d({ id: "varkala-beach", name: "Varkala Beach", city: "Varkala", state: "Kerala", region: "South", category: "Beaches", description: "Coastal destination known for dramatic cliffs and Arabian Sea views.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Varkala%20Beach%2C%20Kerala.jpg"], location:{ latitude:8.7379, longitude:76.7163 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "ellora-caves", name: "Ellora Caves", city: "Aurangabad", state: "Maharashtra", region: "West", category: "Historical", description: "Rock-cut caves representing Buddhist, Hindu and Jain traditions.", location: { latitude: 20.0268, longitude: 75.1790 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "kovalam-beach", name: "Kovalam Beach", city: "Thiruvananthapuram", state: "Kerala", region: "South", category: "Beaches", description: "Popular beach destination near Thiruvananthapuram.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Kovalam%20beach%20Kerala.jpg"], location:{ latitude:8.4004, longitude:76.9787 }, accessibility:A("wheelchair","stepFreeAccess","assistanceStaff") }),
 
-d({ id: "hampi", name: "Hampi", city: "Hampi", state: "Karnataka", region: "South", category: "Heritage", description: "Vast historic ruins of the Vijayanagara Empire.", location: { latitude: 15.3350, longitude: 76.4600 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "periyar-national-park", name: "Periyar National Park", city: "Thekkady", state: "Kerala", region: "South", category: "Wildlife", description: "Wildlife reserve surrounding scenic Periyar Lake.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Periyar%20Thekkady.jpg"], location:{ latitude:9.4627, longitude:77.2367 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "virupaksha-temple", name: "Virupaksha Temple", city: "Hampi", state: "Karnataka", region: "South", category: "Religious", description: "Historic temple complex in the Hampi heritage area.", location: { latitude: 15.3350, longitude: 76.4597 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "baga-beach", name: "Baga Beach", city: "North Goa", state: "Goa", region: "West", category: "Beaches", description: "Popular beach destination in North Goa.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Baga%20Beach.jpg"], location:{ latitude:15.5557, longitude:73.7517 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "gol-gumbaz", name: "Gol Gumbaz", city: "Vijayapura", state: "Karnataka", region: "South", category: "Heritage", description: "Famous monumental tomb with a large domed structure.", location: { latitude: 16.8302, longitude: 75.7100 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "basilica-bom-jesus", name: "Basilica of Bom Jesus", city: "Old Goa", state: "Goa", region: "West", category: "Religious", description: "Historic basilica and major heritage landmark in Old Goa.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Basilica%20of%20Bom%20Jesus.jpg"], location:{ latitude:15.5009, longitude:73.9118 }, accessibility:A("wheelchair","stepFreeAccess","assistanceStaff") }),
 
-d({ id: "badami-caves", name: "Badami Caves", city: "Badami", state: "Karnataka", region: "South", category: "Historical", description: "Ancient rock-cut cave temples overlooking Agastya Lake.", location: { latitude: 15.9487, longitude: 75.6820 }, accessibility: A("assistanceStaff") }),
+d({ id: "fort-aguada", name: "Fort Aguada", city: "Candolim", state: "Goa", region: "West", category: "Heritage", description: "Historic Portuguese fort overlooking the Arabian Sea.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada%28Goa%29.jpg"], location:{ latitude:15.4920, longitude:73.7730 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "gokarna-beach", name: "Gokarna Beach", city: "Gokarna", state: "Karnataka", region: "South", category: "Beaches", description: "Popular coastal destination with scenic beaches.", location: { latitude: 14.5500, longitude: 74.3167 }, accessibility: A("assistanceStaff") }),
+d({ id: "dudhsagar-falls", name: "Dudhsagar Falls", city: "Mollem", state: "Goa", region: "West", category: "Nature", description: "Spectacular waterfall surrounded by forest in the Western Ghats.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/DudhSagar.jpg"], location:{ latitude:15.3144, longitude:74.3144 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "lalbagh", name: "Lalbagh Botanical Garden", city: "Bengaluru", state: "Karnataka", region: "South", category: "Nature", description: "Large botanical garden with diverse plant collections.", location: { latitude: 12.9507, longitude: 77.5848 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "accessibleParking") }),
+d({ id: "city-palace-udaipur", name: "City Palace", city: "Udaipur", state: "Rajasthan", region: "West", category: "Heritage", description: "Large historic palace complex overlooking Lake Pichola.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/City%20palace%20%28Udaipur%29.jpg"], location:{ latitude:24.5764, longitude:73.6835 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "nandi-hills", name: "Nandi Hills", city: "Bengaluru", state: "Karnataka", region: "South", category: "Nature", description: "Hill destination known for sunrise views and scenic landscapes.", location: { latitude: 13.3702, longitude: 77.6835 }, accessibility: A("assistanceStaff") }),
+d({ id: "amber-fort", name: "Amber Fort", city: "Jaipur", state: "Rajasthan", region: "West", category: "Heritage", description: "Historic hill fort known for Rajput architecture.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Amber%20Fort-Jaipur.jpg"], location:{ latitude:26.9855, longitude:75.8513 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "charminar", name: "Charminar", city: "Hyderabad", state: "Telangana", region: "South", category: "Heritage", description: "Historic monument and iconic symbol of Hyderabad.", location: { latitude: 17.3616, longitude: 78.4747 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "hawa-mahal", name: "Hawa Mahal", city: "Jaipur", state: "Rajasthan", region: "West", category: "Heritage", description: "Famous pink sandstone palace facade in Jaipur.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Jaipur-Hawa-Mahal.jpg"], location:{ latitude:26.9239, longitude:75.8267 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "golconda-fort", name: "Golconda Fort", city: "Hyderabad", state: "Telangana", region: "South", category: "Heritage", description: "Historic fort complex with impressive architecture and views.", location: { latitude: 17.3833, longitude: 78.4011 }, accessibility: A("assistanceStaff") }),
+d({ id: "mehrangarh-fort", name: "Mehrangarh Fort", city: "Jodhpur", state: "Rajasthan", region: "West", category: "Heritage", description: "Massive historic fort overlooking the Blue City.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Mehrangarh.JPG"], location:{ latitude:26.2971, longitude:73.0189 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "ramoji-film-city", name: "Ramoji Film City", city: "Hyderabad", state: "Telangana", region: "South", category: "Entertainment", description: "Large film studio complex and entertainment destination.", location: { latitude: 17.2543, longitude: 78.6808 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "assistanceStaff") }),
+d({ id: "jaisalmer-fort", name: "Jaisalmer Fort", city: "Jaisalmer", state: "Rajasthan", region: "West", category: "Heritage", description: "Historic living fort rising from the Thar Desert.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/JaisalmerFort.jpg"], location:{ latitude:26.9124, longitude:70.9126 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "meenakshi-temple", name: "Meenakshi Amman Temple", city: "Madurai", state: "Tamil Nadu", region: "South", category: "Religious", description: "Historic temple complex famous for its ornate towers.", location: { latitude: 9.9195, longitude: 78.1193 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "lake-pichola", name: "Lake Pichola", city: "Udaipur", state: "Rajasthan", region: "West", category: "Nature", description: "Scenic lake surrounded by palaces, hills and historic buildings.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Pichola.jpg"], location:{ latitude:24.5726, longitude:73.6800 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "shore-temple", name: "Shore Temple", city: "Mahabalipuram", state: "Tamil Nadu", region: "South", category: "Heritage", description: "Historic stone temple overlooking the Bay of Bengal.", location: { latitude: 12.6169, longitude: 80.1920 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "jantar-mantar-jaipur", name: "Jantar Mantar", city: "Jaipur", state: "Rajasthan", region: "West", category: "Historical", description: "Historic astronomical observation complex built in Jaipur.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Jantar%20Mantar%20%28Jaipur%29.jpg"], location:{ latitude:26.9247, longitude:75.8246 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "brihadeeswarar-temple", name: "Brihadeeswarar Temple", city: "Thanjavur", state: "Tamil Nadu", region: "South", category: "Religious", description: "Grand Chola-era temple and UNESCO World Heritage Site.", location: { latitude: 10.7828, longitude: 79.1318 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "ranthambore", name: "Ranthambore National Park", city: "Sawai Madhopur", state: "Rajasthan", region: "West", category: "Wildlife", description: "Popular wildlife reserve known for its tigers and historic fort.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Ranthambore%20national%20park.jpg"], location:{ latitude:26.0173, longitude:76.5026 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "ooty", name: "Ooty", city: "Ooty", state: "Tamil Nadu", region: "South", category: "Hill Station", description: "Popular hill station surrounded by tea plantations and hills.", location: { latitude: 11.4102, longitude: 76.6950 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "agra-fort", name: "Agra Fort", city: "Agra", state: "Uttar Pradesh", region: "North", category: "Heritage", description: "Historic Mughal fort built primarily from red sandstone.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Agra%20fort%20.jpg"], location:{ latitude:27.1795, longitude:78.0211 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "kodaikanal", name: "Kodaikanal", city: "Kodaikanal", state: "Tamil Nadu", region: "South", category: "Hill Station", description: "Scenic hill station known for its lake and forests.", location: { latitude: 10.2381, longitude: 77.4892 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "sarnath", name: "Sarnath", city: "Varanasi", state: "Uttar Pradesh", region: "North", category: "Historical", description: "Important Buddhist archaeological and pilgrimage site.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Sarnath%20stupa.jpg"], location:{ latitude:25.3810, longitude:83.0210 }, accessibility:A("wheelchair","stepFreeAccess","assistanceStaff") }),
 
-d({ id: "kanyakumari", name: "Kanyakumari", city: "Kanyakumari", state: "Tamil Nadu", region: "South", category: "Coastal", description: "Southern coastal destination famous for sunrise and sunset views.", location: { latitude: 8.0883, longitude: 77.5385 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
+d({ id: "varanasi-ghats", name: "Varanasi Ghats", city: "Varanasi", state: "Uttar Pradesh", region: "North", category: "Cultural", description: "Historic riverfront ghats along the Ganges.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Varanasi%20Ghats.jpg"], location:{ latitude:25.3060, longitude:83.0100 }, accessibility:A("assistanceStaff") }),
 
-d({ id: "fort-kochi", name: "Fort Kochi", city: "Kochi", state: "Kerala", region: "South", category: "Heritage", description: "Historic coastal neighbourhood with colonial architecture.", location: { latitude: 9.9658, longitude: 76.2421 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
+d({ id: "khajuraho", name: "Khajuraho Temples", city: "Khajuraho", state: "Madhya Pradesh", region: "Central", category: "Heritage", description: "Famous group of historic temples with detailed stone carvings.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Khajuraho%20Temple%2C%20Khajuraho.jpg"], location:{ latitude:24.8318, longitude:79.9199 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "munnar", name: "Munnar", city: "Munnar", state: "Kerala", region: "South", category: "Hill Station", description: "Hill destination surrounded by tea plantations.", location: { latitude: 10.0889, longitude: 77.0595 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "sanchi-stupa", name: "Sanchi Stupa", city: "Sanchi", state: "Madhya Pradesh", region: "Central", category: "Historical", description: "Ancient Buddhist monument and UNESCO World Heritage Site.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Sanchi%20Stupa.jpg"], location:{ latitude:23.4793, longitude:77.7397 }, accessibility:A("wheelchair","assistanceStaff") }),
 
-d({ id: "varkala-beach", name: "Varkala Beach", city: "Varkala", state: "Kerala", region: "South", category: "Beaches", description: "Coastal destination known for cliffs and Arabian Sea views.", location: { latitude: 8.7379, longitude: 76.7163 }, accessibility: A("wheelchair", "assistanceStaff") }),
+d({ id: "statue-of-unity", name: "Statue of Unity", city: "Kevadia", state: "Gujarat", region: "West", category: "Landmark", description: "Massive monument and major tourism destination near the Narmada River.", images:["https://commons.wikimedia.org/wiki/Special:FilePath/Statue%20of%20Unity.jpg"], location:{ latitude:21.8384, longitude:73.7230 }, accessibility:A("wheelchair","ramps","accessibleToilet","accessibleParking","assistanceStaff") }),
 
-d({ id: "kovalam-beach", name: "Kovalam Beach", city: "Thiruvananthapuram", state: "Kerala", region: "South", category: "Beaches", description: "Popular beach destination near Thiruvananthapuram.", location: { latitude: 8.4004, longitude: 76.9787 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
 
-d({ id: "periyar-national-park", name: "Periyar National Park", city: "Thekkady", state: "Kerala", region: "South", category: "Wildlife", description: "Wildlife reserve around Periyar Lake.", location: { latitude: 9.4627, longitude: 77.2367 }, accessibility: A("assistanceStaff") }),
 
-d({ id: "baga-beach", name: "Baga Beach", city: "North Goa", state: "Goa", region: "West", category: "Beaches", description: "Popular beach destination in North Goa.", location: { latitude: 15.5557, longitude: 73.7517 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "basilica-bom-jesus", name: "Basilica of Bom Jesus", city: "Old Goa", state: "Goa", region: "West", category: "Religious", description: "Historic basilica and major heritage landmark.", location: { latitude: 15.5009, longitude: 73.9118 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
-
-d({ id: "fort-aguada", name: "Fort Aguada", city: "Candolim", state: "Goa", region: "West", category: "Heritage", description: "Historic Portuguese fort overlooking the Arabian Sea.", location: { latitude: 15.4920, longitude: 73.7730 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "dudhsagar-falls", name: "Dudhsagar Falls", city: "Mollem", state: "Goa", region: "West", category: "Nature", description: "Spectacular waterfall surrounded by forest.", location: { latitude: 15.3144, longitude: 74.3144 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "konark-sun-temple", name: "Konark Sun Temple", city: "Konark", state: "Odisha", region: "East", category: "Heritage", description: "Historic temple famous for its monumental stone chariot design.", location: { latitude: 19.8876, longitude: 86.0945 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "jagannath-temple", name: "Jagannath Temple", city: "Puri", state: "Odisha", region: "East", category: "Religious", description: "Major Hindu pilgrimage temple in Puri.", location: { latitude: 19.8049, longitude: 85.8179 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "chilika-lake", name: "Chilika Lake", city: "Puri", state: "Odisha", region: "East", category: "Nature", description: "Large coastal lagoon known for birds and boating.", location: { latitude: 19.7000, longitude: 85.3200 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "lingaraj-temple", name: "Lingaraj Temple", city: "Bhubaneswar", state: "Odisha", region: "East", category: "Religious", description: "Historic temple and major landmark of Bhubaneswar.", location: { latitude: 20.2380, longitude: 85.8330 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "victoria-memorial", name: "Victoria Memorial", city: "Kolkata", state: "West Bengal", region: "East", category: "Heritage", description: "Grand marble memorial and museum in Kolkata.", location: { latitude: 22.5448, longitude: 88.3426 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "accessibleParking") }),
-
-d({ id: "howrah-bridge", name: "Howrah Bridge", city: "Kolkata", state: "West Bengal", region: "East", category: "Landmark", description: "Iconic cantilever bridge over the Hooghly River.", location: { latitude: 22.5958, longitude: 88.2636 }, accessibility: A("stepFreeAccess", "assistanceStaff") }),
-
-d({ id: "darjeeling-railway", name: "Darjeeling Himalayan Railway", city: "Darjeeling", state: "West Bengal", region: "East", category: "Transport", description: "Historic mountain railway popularly known as the Toy Train.", location: { latitude: 27.0410, longitude: 88.2663 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "tiger-hill", name: "Tiger Hill", city: "Darjeeling", state: "West Bengal", region: "East", category: "Nature", description: "Popular viewpoint famous for sunrise over the Himalayas.", location: { latitude: 27.0000, longitude: 88.2800 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "sundarbans", name: "Sundarbans National Park", city: "South 24 Parganas", state: "West Bengal", region: "East", category: "Wildlife", description: "Mangrove forest and wildlife destination.", location: { latitude: 21.9497, longitude: 88.8953 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "kaziranga", name: "Kaziranga National Park", city: "Golaghat", state: "Assam", region: "Northeast", category: "Wildlife", description: "World-famous wildlife reserve known for one-horned rhinoceroses.", location: { latitude: 26.5775, longitude: 93.1711 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "kamakhya-temple", name: "Kamakhya Temple", city: "Guwahati", state: "Assam", region: "Northeast", category: "Religious", description: "Historic temple situated on Nilachal Hill.", location: { latitude: 26.1664, longitude: 91.7052 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "majuli", name: "Majuli Island", city: "Majuli", state: "Assam", region: "Northeast", category: "Cultural", description: "River island known for Assamese culture and traditions.", location: { latitude: 27.0000, longitude: 94.2200 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "shillong", name: "Shillong", city: "Shillong", state: "Meghalaya", region: "Northeast", category: "Hill Station", description: "Scenic hill city surrounded by green landscapes.", location: { latitude: 25.5788, longitude: 91.8933 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "cherrapunji", name: "Cherrapunji", city: "Sohra", state: "Meghalaya", region: "Northeast", category: "Nature", description: "Mountain destination famous for waterfalls and heavy rainfall.", location: { latitude: 25.2702, longitude: 91.7314 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "living-root-bridges", name: "Living Root Bridges", city: "Cherrapunji", state: "Meghalaya", region: "Northeast", category: "Nature", description: "Unique bridges formed from living tree roots.", location: { latitude: 25.2400, longitude: 91.7300 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "tawang-monastery", name: "Tawang Monastery", city: "Tawang", state: "Arunachal Pradesh", region: "Northeast", category: "Religious", description: "Historic Buddhist monastery in the Himalayan region.", location: { latitude: 27.5861, longitude: 91.8594 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "ziro-valley", name: "Ziro Valley", city: "Ziro", state: "Arunachal Pradesh", region: "Northeast", category: "Nature", description: "Scenic valley known for landscapes and local culture.", location: { latitude: 27.5448, longitude: 93.8195 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "tsomgo-lake", name: "Tsomgo Lake", city: "Gangtok", state: "Sikkim", region: "Northeast", category: "Nature", description: "High-altitude glacial lake near Gangtok.", location: { latitude: 27.3740, longitude: 88.8720 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "gangtok", name: "Gangtok", city: "Gangtok", state: "Sikkim", region: "Northeast", category: "Hill Station", description: "Capital city of Sikkim with mountain views and monasteries.", location: { latitude: 27.3389, longitude: 88.6065 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "nathula-pass", name: "Nathula Pass", city: "Gangtok", state: "Sikkim", region: "Northeast", category: "Nature", description: "High-altitude mountain pass on the India-China border.", location: { latitude: 27.3860, longitude: 88.8300 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "dal-lake", name: "Dal Lake", city: "Srinagar", state: "Jammu and Kashmir", region: "North", category: "Nature", description: "Famous lake surrounded by mountains and houseboats.", location: { latitude: 34.0837, longitude: 74.7973 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "gulmarg", name: "Gulmarg", city: "Gulmarg", state: "Jammu and Kashmir", region: "North", category: "Hill Station", description: "Mountain destination known for meadows and winter activities.", location: { latitude: 34.0484, longitude: 74.3805 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "vaishno-devi", name: "Vaishno Devi", city: "Katra", state: "Jammu and Kashmir", region: "North", category: "Religious", description: "Major pilgrimage destination in the Trikuta Mountains.", location: { latitude: 33.0308, longitude: 74.9490 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "leh-palace", name: "Leh Palace", city: "Leh", state: "Ladakh", region: "North", category: "Heritage", description: "Historic royal palace overlooking Leh.", location: { latitude: 34.1656, longitude: 77.5846 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "pangong-lake", name: "Pangong Lake", city: "Leh", state: "Ladakh", region: "North", category: "Nature", description: "High-altitude lake famous for its changing blue shades.", location: { latitude: 33.7595, longitude: 78.6670 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "nubra-valley", name: "Nubra Valley", city: "Leh", state: "Ladakh", region: "North", category: "Nature", description: "High-altitude valley surrounded by dramatic mountains.", location: { latitude: 35.4700, longitude: 77.5500 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "manali", name: "Manali", city: "Manali", state: "Himachal Pradesh", region: "North", category: "Hill Station", description: "Popular Himalayan hill station surrounded by mountains.", location: { latitude: 32.2396, longitude: 77.1887 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "shimla", name: "Shimla", city: "Shimla", state: "Himachal Pradesh", region: "North", category: "Hill Station", description: "Historic hill station and former summer capital of British India.", location: { latitude: 31.1048, longitude: 77.1734 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "rohtang-pass", name: "Rohtang Pass", city: "Manali", state: "Himachal Pradesh", region: "North", category: "Nature", description: "High mountain pass with spectacular Himalayan scenery.", location: { latitude: 32.3717, longitude: 77.2490 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "rishikesh", name: "Rishikesh", city: "Rishikesh", state: "Uttarakhand", region: "North", category: "Adventure", description: "Popular destination on the Ganges known for yoga and adventure activities.", location: { latitude: 30.0869, longitude: 78.2676 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
-
-d({ id: "har-ki-pauri", name: "Har Ki Pauri", city: "Haridwar", state: "Uttarakhand", region: "North", category: "Religious", description: "Famous riverside ghat on the Ganges.", location: { latitude: 29.9457, longitude: 78.1642 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "valley-of-flowers", name: "Valley of Flowers", city: "Chamoli", state: "Uttarakhand", region: "North", category: "Nature", description: "Mountain valley known for alpine flowers and landscapes.", location: { latitude: 30.7280, longitude: 79.6050 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "jim-corbett", name: "Jim Corbett National Park", city: "Ramnagar", state: "Uttarakhand", region: "North", category: "Wildlife", description: "India's famous wildlife park with forests and diverse fauna.", location: { latitude: 29.5300, longitude: 78.7747 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "mahabodhi-temple", name: "Mahabodhi Temple", city: "Bodh Gaya", state: "Bihar", region: "East", category: "Religious", description: "Major Buddhist pilgrimage site associated with enlightenment.", location: { latitude: 24.6950, longitude: 84.9910 }, accessibility: A("wheelchair", "ramps", "stepFreeAccess", "assistanceStaff") }),
-
-d({ id: "nalanda", name: "Nalanda Archaeological Site", city: "Nalanda", state: "Bihar", region: "East", category: "Historical", description: "Ancient university and archaeological site.", location: { latitude: 25.1367, longitude: 85.4437 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "hundru-falls", name: "Hundru Falls", city: "Ranchi", state: "Jharkhand", region: "East", category: "Nature", description: "Scenic waterfall near Ranchi.", location: { latitude: 23.4456, longitude: 85.6010 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "diu-fort", name: "Diu Fort", city: "Diu", state: "Daman and Diu", region: "West", category: "Heritage", description: "Historic fort overlooking the Arabian Sea.", location: { latitude: 20.7144, longitude: 70.9822 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "rann-of-kutch", name: "Rann of Kutch", city: "Kutch", state: "Gujarat", region: "West", category: "Nature", description: "Vast salt desert famous for its seasonal landscapes and cultural festival.", location: { latitude: 23.7337, longitude: 69.8597 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "somnath-temple", name: "Somnath Temple", city: "Somnath", state: "Gujarat", region: "West", category: "Religious", description: "Historic temple on the Arabian Sea coast.", location: { latitude: 20.8880, longitude: 70.4010 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "assistanceStaff") }),
-
-d({ id: "statue-of-unity", name: "Statue of Unity", city: "Kevadia", state: "Gujarat", region: "West", category: "Landmark", description: "Major monument and tourism complex near the Narmada River.", location: { latitude: 21.8380, longitude: 73.7191 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "accessibleParking", "assistanceStaff") }),
-
-d({ id: "dwarkadhish-temple", name: "Dwarkadhish Temple", city: "Dwarka", state: "Gujarat", region: "West", category: "Religious", description: "Historic Hindu temple and pilgrimage destination.", location: { latitude: 22.2376, longitude: 68.9674 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "cellular-jail", name: "Cellular Jail", city: "Port Blair", state: "Andaman and Nicobar Islands", region: "Islands", category: "Historical", description: "Historic colonial-era prison and national memorial.", location: { latitude: 11.6736, longitude: 92.7500 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "chidiya-tapu", name: "Chidiya Tapu", city: "Port Blair", state: "Andaman and Nicobar Islands", region: "Islands", category: "Nature", description: "Scenic coastal destination known for sunsets and wildlife.", location: { latitude: 11.5100, longitude: 92.6800 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "kavaratti", name: "Kavaratti", city: "Kavaratti", state: "Lakshadweep", region: "Islands", category: "Beaches", description: "Island destination known for lagoons and coral reefs.", location: { latitude: 10.5669, longitude: 72.6420 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "india-habitat-centre", name: "India Habitat Centre", city: "Delhi", state: "Delhi", region: "North", category: "Cultural", description: "Cultural and convention centre hosting exhibitions and events.", location: { latitude: 28.5895, longitude: 77.2253 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "accessibleParking") }),
-
-d({ id: "national-museum", name: "National Museum", city: "Delhi", state: "Delhi", region: "North", category: "Museum", description: "Major museum displaying Indian art, history and archaeology.", location: { latitude: 28.6118, longitude: 77.2195 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "assistanceStaff") }),
-
-d({ id: "akshardham-delhi", name: "Akshardham", city: "Delhi", state: "Delhi", region: "North", category: "Cultural", description: "Large cultural and spiritual complex in Delhi.", location: { latitude: 28.6127, longitude: 77.2773 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "assistanceStaff") }),
-
-d({ id: "cubbon-park", name: "Cubbon Park", city: "Bengaluru", state: "Karnataka", region: "South", category: "Nature", description: "Large green park in the heart of Bengaluru.", location: { latitude: 12.9763, longitude: 77.5929 }, accessibility: A("wheelchair", "stepFreeAccess", "accessibleParking") }),
-
-d({ id: "bengaluru-palace", name: "Bengaluru Palace", city: "Bengaluru", state: "Karnataka", region: "South", category: "Heritage", description: "Historic palace known for Tudor-style architecture.", location: { latitude: 13.0035, longitude: 77.5891 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "udupi-krishna-temple", name: "Udupi Sri Krishna Temple", city: "Udupi", state: "Karnataka", region: "South", category: "Religious", description: "Historic Krishna temple and pilgrimage destination.", location: { latitude: 13.3409, longitude: 74.7421 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "murudeshwar", name: "Murudeshwar Temple", city: "Murudeshwar", state: "Karnataka", region: "South", category: "Religious", description: "Coastal temple complex famous for its large Shiva statue.", location: { latitude: 14.0940, longitude: 74.4845 }, accessibility: A("wheelchair", "ramps", "assistanceStaff") }),
-
-d({ id: "jog-falls", name: "Jog Falls", city: "Shivamogga", state: "Karnataka", region: "South", category: "Nature", description: "One of India's famous waterfalls surrounded by forested hills.", location: { latitude: 14.2290, longitude: 74.8120 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "bekal-fort", name: "Bekal Fort", city: "Kasaragod", state: "Kerala", region: "South", category: "Heritage", description: "Large coastal fort overlooking the Arabian Sea.", location: { latitude: 12.3910, longitude: 75.0310 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "athirappilly-falls", name: "Athirappilly Falls", city: "Thrissur", state: "Kerala", region: "South", category: "Nature", description: "Large waterfall surrounded by lush forest.", location: { latitude: 10.2850, longitude: 76.5690 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "coorg", name: "Coorg", city: "Madikeri", state: "Karnataka", region: "South", category: "Hill Station", description: "Scenic hill region known for coffee plantations and forests.", location: { latitude: 12.4244, longitude: 75.7382 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "munnar-tea-gardens", name: "Munnar Tea Gardens", city: "Munnar", state: "Kerala", region: "South", category: "Nature", description: "Scenic tea plantations covering the hills around Munnar.", location: { latitude: 10.0889, longitude: 77.0595 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "marine-world-kochi", name: "Marine Drive Kochi", city: "Kochi", state: "Kerala", region: "South", category: "Landmark", description: "Popular waterfront promenade in central Kochi.", location: { latitude: 9.9740, longitude: 76.2760 }, accessibility: A("wheelchair", "stepFreeAccess", "accessibleParking") }),
-
-d({ id: "dharamshala", name: "Dharamshala", city: "Dharamshala", state: "Himachal Pradesh", region: "North", category: "Hill Station", description: "Himalayan destination known for mountain scenery and Tibetan culture.", location: { latitude: 32.2190, longitude: 76.3234 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "amritsar-partition-museum", name: "Partition Museum", city: "Amritsar", state: "Punjab", region: "North", category: "Museum", description: "Museum documenting the history and stories surrounding Partition.", location: { latitude: 31.6339, longitude: 74.8723 }, accessibility: A("wheelchair", "ramps", "accessibleToilet", "assistanceStaff") }),
-
-d({ id: "rock-garden-chandigarh", name: "Rock Garden", city: "Chandigarh", state: "Chandigarh", region: "North", category: "Cultural", description: "Unique sculpture garden created from industrial and household waste.", location: { latitude: 30.7525, longitude: 76.8050 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "sukhna-lake", name: "Sukhna Lake", city: "Chandigarh", state: "Chandigarh", region: "North", category: "Nature", description: "Popular man-made lake and recreational area.", location: { latitude: 30.7420, longitude: 76.8173 }, accessibility: A("wheelchair", "stepFreeAccess", "accessibleParking") }),
-
-d({ id: "patwon-ki-haveli", name: "Patwon Ki Haveli", city: "Jaisalmer", state: "Rajasthan", region: "West", category: "Heritage", description: "Historic collection of richly decorated merchant havelis.", location: { latitude: 26.9157, longitude: 70.9160 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "pushkar-lake", name: "Pushkar Lake", city: "Pushkar", state: "Rajasthan", region: "West", category: "Religious", description: "Sacred lake surrounded by temples and ghats.", location: { latitude: 26.4897, longitude: 74.5511 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "sajjangarh-palace", name: "Sajjangarh Palace", city: "Udaipur", state: "Rajasthan", region: "West", category: "Heritage", description: "Hilltop palace offering views over Udaipur and its lakes.", location: { latitude: 24.5960, longitude: 73.6390 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "bibi-ka-maqbara", name: "Bibi Ka Maqbara", city: "Aurangabad", state: "Maharashtra", region: "West", category: "Heritage", description: "Historic marble mausoleum often associated with Mughal architecture.", location: { latitude: 19.8776, longitude: 75.3424 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "sri-venkateswara-temple", name: "Tirumala Venkateswara Temple", city: "Tirupati", state: "Andhra Pradesh", region: "South", category: "Religious", description: "Major Hindu pilgrimage destination in the Tirumala hills.", location: { latitude: 13.6833, longitude: 79.3470 }, accessibility: A("wheelchair", "ramps", "assistanceStaff") }),
-
-d({ id: "araku-valley", name: "Araku Valley", city: "Araku", state: "Andhra Pradesh", region: "South", category: "Hill Station", description: "Scenic valley surrounded by Eastern Ghats and coffee plantations.", location: { latitude: 18.3273, longitude: 82.8732 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "belum-caves", name: "Belum Caves", city: "Kurnool", state: "Andhra Pradesh", region: "South", category: "Nature", description: "Large underground cave system with natural rock formations.", location: { latitude: 15.1028, longitude: 78.1100 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "digha-beach", name: "Digha Beach", city: "Digha", state: "West Bengal", region: "East", category: "Beaches", description: "Popular seaside destination on the Bay of Bengal.", location: { latitude: 21.6270, longitude: 87.5070 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
-
-d({ id: "pelling", name: "Pelling", city: "Pelling", state: "Sikkim", region: "Northeast", category: "Hill Station", description: "Mountain destination offering views of the Himalayas.", location: { latitude: 27.2310, longitude: 88.2570 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "rumtek-monastery", name: "Rumtek Monastery", city: "Gangtok", state: "Sikkim", region: "Northeast", category: "Religious", description: "Important Buddhist monastery near Gangtok.", location: { latitude: 27.2890, longitude: 88.5610 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "loktak-lake", name: "Loktak Lake", city: "Moirang", state: "Manipur", region: "Northeast", category: "Nature", description: "Large freshwater lake famous for floating islands.", location: { latitude: 24.5500, longitude: 93.7800 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "kohima", name: "Kohima", city: "Kohima", state: "Nagaland", region: "Northeast", category: "Cultural", description: "Hill city known for Naga culture and surrounding landscapes.", location: { latitude: 25.6751, longitude: 94.1086 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "aizawl", name: "Aizawl", city: "Aizawl", state: "Mizoram", region: "Northeast", category: "Hill Station", description: "Scenic hill city and capital of Mizoram.", location: { latitude: 23.7271, longitude: 92.7176 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "agartala-palace", name: "Ujjayanta Palace", city: "Agartala", state: "Tripura", region: "Northeast", category: "Heritage", description: "Historic palace and museum in Agartala.", location: { latitude: 23.8315, longitude: 91.2868 }, accessibility: A("wheelchair", "ramps", "assistanceStaff") }),
-
-d({ id: "pattadakal", name: "Pattadakal", city: "Pattadakal", state: "Karnataka", region: "South", category: "Heritage", description: "Historic temple complex and UNESCO World Heritage Site.", location: { latitude: 15.9486, longitude: 75.8167 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "aihole", name: "Aihole", city: "Aihole", state: "Karnataka", region: "South", category: "Heritage", description: "Historic temple town known for early Chalukyan architecture.", location: { latitude: 16.0200, longitude: 75.8800 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "badami-agastya-lake", name: "Agastya Lake", city: "Badami", state: "Karnataka", region: "South", category: "Nature", description: "Scenic lake surrounded by the historic Badami landscape.", location: { latitude: 15.9470, longitude: 75.6840 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
-
-d({ id: "sri-ranganathaswamy", name: "Sri Ranganathaswamy Temple", city: "Srirangam", state: "Tamil Nadu", region: "South", category: "Religious", description: "Large historic temple complex dedicated to Lord Ranganatha.", location: { latitude: 10.8624, longitude: 78.6895 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "gingee-fort", name: "Gingee Fort", city: "Gingee", state: "Tamil Nadu", region: "South", category: "Heritage", description: "Historic hill fort complex with extensive fortifications.", location: { latitude: 12.2525, longitude: 79.4170 }, accessibility: A("assistanceStaff") }),
-
-d({ id: "mahabalipuram", name: "Mahabalipuram", city: "Mahabalipuram", state: "Tamil Nadu", region: "South", category: "Heritage", description: "Historic coastal town known for Pallava monuments.", location: { latitude: 12.6208, longitude: 80.1945 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "vijayawada-kanaka-durga", name: "Kanaka Durga Temple", city: "Vijayawada", state: "Andhra Pradesh", region: "South", category: "Religious", description: "Major temple located on Indrakeeladri Hill.", location: { latitude: 16.5150, longitude: 80.6130 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "amaravati", name: "Amaravati Stupa", city: "Amaravati", state: "Andhra Pradesh", region: "South", category: "Historical", description: "Important Buddhist archaeological site.", location: { latitude: 16.5720, longitude: 80.3570 }, accessibility: A("wheelchair", "stepFreeAccess", "assistanceStaff") }),
-
-d({ id: "hussain-sagar", name: "Hussain Sagar Lake", city: "Hyderabad", state: "Telangana", region: "South", category: "Nature", description: "Large lake and recreational landmark in Hyderabad.", location: { latitude: 17.4239, longitude: 78.4738 }, accessibility: A("wheelchair", "stepFreeAccess", "accessibleParking") }),
-
-d({ id: "warangal-fort", name: "Warangal Fort", city: "Warangal", state: "Telangana", region: "South", category: "Heritage", description: "Historic fort complex with impressive stone gateways.", location: { latitude: 17.9689, longitude: 79.5941 }, accessibility: A("wheelchair", "assistanceStaff") }),
-
-d({ id: "kondapalli-fort", name: "Kondapalli Fort", city: "Vijayawada", state: "Andhra Pradesh", region: "South", category: "Heritage", description: "Historic hill fort near Vijayawada.", location: { latitude: 16.6190, longitude: 80.5420 }, accessibility: A("assistanceStaff") }),
 ];
 export const hotels = [
   d({ id: "h1", name: "Heritage Palace Inn", city: "Mysuru", state: "Karnataka", category: "Hotel", price: 3500, unit: "/ night", description: "Demo accessible hotel listing.", location: { latitude: 12.31, longitude: 76.65 }, accessibility: A("wheelchair", "ramps", "elevator", "accessibleToilet", "stepFreeAccess", "accessibleParking") }),
