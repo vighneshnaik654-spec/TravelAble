@@ -1,0 +1,9 @@
+node_modules
+travelable/node_modules
+travelable/dist
+server/node_modules
+.git
+.env
+.env.*
+server/.env
+!.env.example

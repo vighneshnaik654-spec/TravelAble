@@ -1,6 +1,7 @@
 import { createContext, useContext, useState } from "react";
 import { api } from "./api";
 const Ctx = createContext();
+// eslint-disable-next-line react-refresh/only-export-components
 export const useApp = () => useContext(Ctx);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));

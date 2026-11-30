@@ -8,9 +8,10 @@ import Bookings from "./pages/Bookings";
 import Favorites from "./pages/Favorites";
 import Preferences from "./pages/Preferences";
 import Auth from "./pages/Auth";
+import HotelReviews from "./pages/HotelReviews";
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-transparent text-slate-900">
       <a href="#main" className="sr-only focus:not-sr-only p-2 bg-teal-700 text-white">Skip to content</a>
       <Navbar />
       <main id="main" className="flex-1">
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/destinations" element={<Listing kind="destination" endpoint="destinations" title="Destinations" filterKey="category" />} />
           <Route path="/hotels" element={<Listing kind="hotel" endpoint="hotels" title="Accessible hotels" filterKey="city" />} />
+          <Route path="/hotel-reviews" element={<HotelReviews />} />
           <Route path="/vehicles" element={<Listing kind="vehicle" endpoint="vehicles" title="Accessible vehicles" filterKey="city" />} />
           <Route path="/guides" element={<Listing kind="guide" endpoint="guides" title="Travel guides" filterKey="city" />} />
           <Route path="/transport" element={<Listing kind="transport" endpoint="transport" title="Bus, train & flights (sample data)" filterKey="category" />} />
@@ -36,7 +38,10 @@ export default function App() {
           <Route path="*" element={<p className="p-8">Page not found. <Link className="underline" to="/">Go home</Link></p>} />
         </Routes>
       </main>
-      <footer className="bg-slate-100 p-6 text-sm text-center">TravelAble · Travel India Without Limits · Prototype: all listings are demo data.</footer>
+      <footer className="bg-white border-t border-slate-200 p-6 text-sm text-center text-slate-600 flex flex-col items-center gap-2">
+        <img src="/images/travelable-logo.png" alt="TravelAble" className="h-10 w-auto object-contain" />
+        <p>Travel India Without Limits · Open geographic data (GeoNames, Wikidata, OpenStreetMap) &amp; demo listings. Hotel review sample is noncommercial (CC BY-NC 4.0).</p>
+      </footer>
     </div>
   );
 }
