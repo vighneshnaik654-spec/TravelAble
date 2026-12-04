@@ -37,11 +37,11 @@ A `render.yaml` Blueprint and root `package.json` are included.
 - **Build command:** `npm run install:all && npm run build`
 - **Start command:** `npm start`
 - **Health check path:** `/api/health`
-- **Required environment variables:**
+- Create a MongoDB database (for example, MongoDB Atlas), then set these environment variables in the hosting dashboard. Do not commit or upload your local `.env` file:
   - `NODE_ENV=production`
   - `MONGO_URI=<your MongoDB Atlas connection string>`
   - `JWT_SECRET=<long random secret>`
-  - `CLIENT_URL` *(optional when served from the same host; comma-separated if using an external frontend domain)*
+- `CLIENT_URL` is not needed when the frontend is served by this same service. For a separately hosted frontend, set it to the frontend origin (comma-separated for multiple origins).
 
 ### Option B: Docker
 

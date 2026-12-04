@@ -3,7 +3,7 @@ services:
     name: travelable
     runtime: node
     plan: free
-    buildCommand: npm --prefix server install && npm --prefix travelable install && npm --prefix travelable run build
+    buildCommand: npm --prefix server ci && npm --prefix travelable ci && npm --prefix travelable run build
     startCommand: npm --prefix server start
     healthCheckPath: /api/health
     envVars:
@@ -12,6 +12,4 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: MONGO_URI
-        sync: false
-      - key: CLIENT_URL
         sync: false
