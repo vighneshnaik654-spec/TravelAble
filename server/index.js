@@ -667,7 +667,7 @@ async function start() {
 
   const shutdown = async () => {
     server.close(async () => {
-      await mongoose.disconnect().catch(() => {});
+      await mongoose.disconnect().catch(() => { });
       process.exit(0);
     });
   };
