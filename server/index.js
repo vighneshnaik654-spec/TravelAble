@@ -4,6 +4,8 @@ import cors from "cors";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import mongoose from "mongoose";
+import Razorpay from "razorpay";
+import { GoogleGenAI } from "@google/genai";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -17,6 +19,15 @@ if (isProd && SECRET === "dev-only-change-me") {
   throw new Error("JWT_SECRET must be set to a strong secret in production");
 }
 const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/travelable";
+const RAZORPAY_KEY_ID = (process.env.RAZORPAY_KEY_ID || "").trim();
+const RAZORPAY_KEY_SECRET = (process.env.RAZORPAY_KEY_SECRET || "").trim();
+const razorpay = RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET
+  ? new Razorpay({ key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KEY_SECRET })
+  : null;
+const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
+const GEMINI_MODEL = (process.env.GEMINI_MODEL || "gemini-helium").trim();
+const GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const gemini = GEMINI_API_KEY ? new GoogleGenAI({ apiKey: GEMINI_API_KEY, httpOptions: { timeout: 12000 } }) : null;
 
 const app = express();
 app.set("trust proxy", 1);
@@ -58,7 +69,14 @@ const bookingSchema = new mongoose.Schema({
   guestName: String,
   notes: String,
   total: Number,
-  status: { type: String, default: "Mock booking (not real)" }
+  currency: { type: String, default: "INR" },
+  status: { type: String, default: "Mock booking (not real)" },
+  paymentStatus: { type: String, enum: ["unpaid", "pending", "paid", "failed", "refunded"], default: "unpaid" },
+  paymentProvider: { type: String, default: "mock" },
+  razorpayOrderId: String,
+  razorpayPaymentId: String,
+  refundId: String,
+  paidAt: Date
 }, { timestamps: true });
 
 const catalogSchema = new mongoose.Schema({
@@ -557,25 +575,278 @@ app.get("/api/hotel-reviews/:id", async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+const BOOKABLE_COLLECTIONS = { hotel: "hotels", vehicle: "vehicles", guide: "guides" };
+
+async function calculateBookingQuote(kind, itemId, from, to) {
+  const collection = BOOKABLE_COLLECTIONS[kind];
+  if (!collection) return { error: "Invalid booking type", status: 400 };
+  if (!from) return { error: "Please choose a start date", status: 400 };
+  const item = await Catalog.findOne({ collection, id: itemId }).lean();
+  if (!item) return { error: "Listing not found", status: 404 };
+  const unitPrice = Number(item.price);
+  if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+    return { error: "This listing does not have online pricing enabled", status: 400 };
+  }
+  const startMs = Date.parse(from);
+  const endMs = to ? Date.parse(to) : startMs;
+  if (!Number.isFinite(startMs) || (to && !Number.isFinite(endMs))) {
+    return { error: "Invalid travel dates", status: 400 };
+  }
+  const days = Math.min(90, Math.max(1, Math.round((endMs - startMs) / 864e5) || 1));
+  const sub = unitPrice * days;
+  const tax = kind === "hotel" ? Math.round(sub * 0.12) : 0;
+  const total = sub + tax;
+  return { item, days, sub, tax, total };
+}
+
+app.get("/api/payments/config", (req, res) => {
+  res.json({
+    enabled: Boolean(razorpay),
+    keyId: RAZORPAY_KEY_ID || null,
+    mode: RAZORPAY_KEY_ID.startsWith("rzp_live_") ? "live" : "test",
+    currency: "INR"
+  });
+});
+
+app.post("/api/payments/create-order", auth, async (req, res, next) => {
+  try {
+    if (!razorpay) {
+      return res.status(503).json({
+        error: "Razorpay keys are not configured yet. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to server/.env."
+      });
+    }
+    const { kind, itemId, from, to, guests = 1, guestName = "", notes = "" } = req.body;
+    const quote = await calculateBookingQuote(kind, itemId, from, to);
+    if (quote.error) return res.status(quote.status).json({ error: quote.error });
+
+    const bookingId = "TA-" + crypto.randomBytes(3).toString("hex").toUpperCase();
+    const order = await razorpay.orders.create({
+      amount: Math.round(quote.total * 100),
+      currency: "INR",
+      receipt: bookingId,
+      notes: { bookingId, kind, itemId, uid: req.uid }
+    });
+
+    const booking = await Booking.create({
+      id: bookingId,
+      uid: req.uid,
+      kind,
+      itemId,
+      name: quote.item.name,
+      city: quote.item.city || "",
+      from,
+      to,
+      guests: Math.max(1, Number(guests) || 1),
+      guestName,
+      notes,
+      total: quote.total,
+      currency: "INR",
+      status: "Payment pending",
+      paymentStatus: "pending",
+      paymentProvider: "razorpay",
+      razorpayOrderId: order.id
+    });
+
+    res.json({
+      bookingId: booking.id,
+      orderId: order.id,
+      amount: order.amount,
+      currency: order.currency,
+      keyId: RAZORPAY_KEY_ID,
+      total: quote.total,
+      itemName: quote.item.name
+    });
+  } catch (error) { next(error); }
+});
+
+app.post("/api/payments/verify", auth, async (req, res, next) => {
+  try {
+    if (!razorpay) return res.status(503).json({ error: "Razorpay is not configured on the server" });
+    const { bookingId, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+    if (!bookingId || !razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return res.status(400).json({ error: "Missing Razorpay payment verification fields" });
+    }
+
+    const booking = await Booking.findOne({ id: bookingId, uid: req.uid, razorpayOrderId: razorpay_order_id });
+    if (!booking) return res.status(404).json({ error: "Booking order not found" });
+
+    const expected = crypto
+      .createHmac("sha256", RAZORPAY_KEY_SECRET)
+      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+      .digest("hex");
+
+    const sigBuf = Buffer.from(String(razorpay_signature), "utf8");
+    const expBuf = Buffer.from(expected, "utf8");
+    const valid = sigBuf.length === expBuf.length && crypto.timingSafeEqual(sigBuf, expBuf);
+
+    if (!valid) {
+      booking.paymentStatus = "failed";
+      booking.status = "Payment verification failed";
+      await booking.save();
+      return res.status(400).json({ error: "Payment signature verification failed" });
+    }
+
+    booking.paymentStatus = "paid";
+    booking.status = "Confirmed (Paid)";
+    booking.razorpayPaymentId = razorpay_payment_id;
+    booking.paidAt = new Date();
+    await booking.save();
+
+    res.json({ ok: true, booking: booking.toObject() });
+  } catch (error) { next(error); }
+});
+
 app.post("/api/bookings", auth, async (req, res, next) => {
   try {
     const { kind, itemId, name, city, from, to, guests, guestName, notes, total } = req.body;
     if (!kind || !itemId || !from) return res.status(400).json({ error: "Please choose a start date" });
-    const booking = await Booking.create({ id: "TA-" + crypto.randomBytes(3).toString("hex").toUpperCase(), uid: req.uid, kind, itemId, name, city, from, to, guests, guestName, notes, total });
+    const booking = await Booking.create({
+      id: "TA-" + crypto.randomBytes(3).toString("hex").toUpperCase(),
+      uid: req.uid,
+      kind,
+      itemId,
+      name,
+      city,
+      from,
+      to,
+      guests,
+      guestName,
+      notes,
+      total,
+      paymentStatus: "unpaid",
+      paymentProvider: "mock"
+    });
     res.json(booking.toObject());
   } catch (error) { next(error); }
 });
 
 app.get("/api/bookings", auth, async (req, res, next) => {
-  try { res.json(await Booking.find({ uid: req.uid }).lean()); } catch (error) { next(error); }
+  try { res.json(await Booking.find({ uid: req.uid }).sort({ createdAt: -1 }).lean()); } catch (error) { next(error); }
 });
 
 app.delete("/api/bookings/:id", auth, async (req, res, next) => {
   try {
-    const booking = await Booking.findOneAndUpdate({ id: req.params.id, uid: req.uid }, { status: "Cancelled" }, { new: true });
+    const booking = await Booking.findOne({ id: req.params.id, uid: req.uid });
     if (!booking) return res.status(404).json({ error: "Not found" });
-    res.json(booking);
+
+    if (booking.paymentStatus === "paid" && booking.razorpayPaymentId && razorpay) {
+      try {
+        const refund = await razorpay.payments.refund(booking.razorpayPaymentId);
+        booking.paymentStatus = "refunded";
+        booking.refundId = refund.id;
+        booking.status = "Cancelled & Refunded";
+      } catch (refundErr) {
+        console.error("Razorpay refund error:", refundErr.message);
+        booking.status = "Cancelled (refund pending)";
+      }
+    } else {
+      booking.status = "Cancelled";
+    }
+
+    await booking.save();
+    res.json(booking.toObject());
   } catch (error) { next(error); }
+});
+
+app.get("/api/ai/config", (req, res) => {
+  res.json({
+    enabled: Boolean(gemini),
+    model: GEMINI_MODEL
+  });
+});
+
+app.post("/api/ai/chat", async (req, res, next) => {
+  try {
+    if (!gemini) {
+      return res.status(503).json({
+        error: "Gemini API key is not configured yet. Add GEMINI_API_KEY to server/.env and restart the server."
+      });
+    }
+    const message = String(req.body?.message || "").trim();
+    if (!message) return res.status(400).json({ error: "Please enter a travel question" });
+    if (message.length > 2000) return res.status(400).json({ error: "Message is too long (max 2000 characters)" });
+
+    const previousInteractionId = req.body?.previousInteractionId ? String(req.body.previousInteractionId) : undefined;
+    const prefs = Array.isArray(req.body?.prefs) ? req.body.prefs.map(String).slice(0, 12) : [];
+
+    // Ground replies with matching destinations from MongoDB
+    const words = message
+      .replace(/[^a-zA-Z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 4 && !["plan", "trip", "days", "with", "best", "near", "india", "place", "places", "hotel", "hotels", "restaurant", "restaurants", "accessible", "wheelchair", "friendly", "travel", "visit", "want", "show", "give", "some", "good", "from", "that", "this", "what", "where"].includes(w.toLowerCase()))
+      .slice(0, 4);
+
+    let suggestions = [];
+    if (words.length > 0) {
+      const rx = new RegExp(words.map(escapeRegex).join("|"), "i");
+      const found = await Catalog.find({
+        collection: "destinations",
+        $or: [{ name: rx }, { city: rx }, { state: rx }, { category: rx }]
+      }).sort({ demo: -1, name: 1 }).limit(6).lean();
+      suggestions = found.map(stripInternal);
+    }
+
+    const systemInstruction = [
+      "You are TravelAble AI, an inclusive and accessible India travel planner.",
+      "Help travellers plan realistic itineraries across India, suggest accessibility considerations (ramps, step-free routes, rest breaks, transport tips), and recommend nearby stays and dining.",
+      "Be honest when accessibility details are unverified and advise confirming directly with venues.",
+      "Keep responses structured, practical, concise, and easy to scan with short bullet points."
+    ].join(" ");
+
+    const contextLines = [];
+    if (prefs.length > 0) {
+      contextLines.push(`User accessibility preferences: ${prefs.join(", ")}.`);
+    }
+    if (suggestions.length > 0) {
+      contextLines.push(
+        "Matching places in TravelAble's India database:\n" +
+        suggestions.map((d) => `- ${d.name} (${d.city}${d.state ? `, ${d.state}` : ""}, ${d.category || "Destination"})`).join("\n")
+      );
+    }
+
+    const promptInput = contextLines.length > 0
+      ? `${contextLines.join("\n\n")}\n\nUser request: ${message}`
+      : message;
+
+    const requestedModel = req.body?.model ? String(req.body.model) : GEMINI_MODEL;
+    let usedModel = requestedModel;
+    let interaction;
+    try {
+      const call = gemini.interactions.create({
+        model: usedModel,
+        system_instruction: systemInstruction,
+        input: promptInput,
+        ...(previousInteractionId && { previous_interaction_id: previousInteractionId })
+      });
+      interaction = usedModel === GEMINI_FALLBACK_MODEL
+        ? await call
+        : await Promise.race([
+            call,
+            new Promise((_, reject) => setTimeout(() => reject(new Error("Primary model timeout")), 8000))
+          ]);
+    } catch (primaryErr) {
+      if (usedModel !== GEMINI_FALLBACK_MODEL) {
+        usedModel = GEMINI_FALLBACK_MODEL;
+        interaction = await gemini.interactions.create({
+          model: usedModel,
+          system_instruction: systemInstruction,
+          input: promptInput
+        });
+      } else {
+        throw primaryErr;
+      }
+    }
+
+    res.json({
+      reply: interaction.output_text || "I could not generate a response right now. Please try rephrasing your question.",
+      interactionId: interaction.id,
+      model: usedModel,
+      suggestions
+    });
+  } catch (error) {
+    console.error("Gemini AI error:", error?.message || error);
+    res.status(502).json({ error: error?.message || "Gemini AI request failed" });
+  }
 });
 
 app.get("/api/health", (req, res) => {

@@ -14,7 +14,7 @@ export function Photo({ item, kind, className = "" }) {
         alt={item.name}
         loading="lazy"
         onError={() => setBad(true)}
-        className={"object-cover w-full bg-slate-100 " + className}
+        className={"object-cover w-full bg-zinc-900 " + className}
       />
     );
   }
@@ -22,7 +22,7 @@ export function Photo({ item, kind, className = "" }) {
     <div
       role="img"
       aria-label={item.name + " (photo not added yet)"}
-      className={"bg-linear-to-br from-teal-700 via-teal-800 to-slate-800 flex items-center justify-center text-5xl " + className}
+      className={"bg-linear-to-br from-slate-900 via-sky-950 to-emerald-950 flex items-center justify-center text-5xl " + className}
     >
       {ICON[kind]}
     </div>
@@ -38,55 +38,55 @@ export default function Card({ kind, item }) {
   const unverified = Boolean(item.accessibilityUnverified && have.length === 0);
 
   return (
-    <article className="rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden flex flex-col transition duration-200 hover:-translate-y-1 hover:border-teal-300 hover:shadow-lg hover:shadow-teal-950/5">
+    <article className="rounded-2xl bg-zinc-900/75 backdrop-blur-md border border-white/10 shadow-xl shadow-black/30 overflow-hidden flex flex-col transition duration-200 hover:-translate-y-1 hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-950/25">
       <Photo item={item} kind={kind} className="h-44" />
       <div className="p-4 flex-1 flex flex-col gap-2">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-lg font-bold text-slate-900 leading-snug">{item.name}</h3>
+          <h3 className="text-lg font-bold text-white leading-snug">{item.name}</h3>
           {item.category && (
-            <span className="shrink-0 text-xs font-medium rounded-full bg-teal-50 text-teal-800 border border-teal-200/80 px-2.5 py-0.5">
+            <span className="shrink-0 text-xs font-medium rounded-full bg-sky-500/10 text-sky-300 border border-sky-400/20 px-2.5 py-0.5">
               {item.category}
             </span>
           )}
         </div>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-zinc-400">
           {item.city}{item.state && item.state !== item.city && `, ${item.state}`}
         </p>
         {Number.isFinite(item.distanceKm) && (
-          <p className="text-sm font-medium text-teal-700">{item.distanceKm} km away · straight-line distance</p>
+          <p className="text-sm font-medium text-emerald-400">{item.distanceKm} km away · straight-line distance</p>
         )}
         {item.price && (
-          <p className="font-semibold text-slate-900">
-            ₹{item.price} <span className="text-sm font-normal text-slate-500">{item.unit} · demo price</span>
+          <p className="font-semibold text-white">
+            ₹{item.price} <span className="text-sm font-normal text-zinc-400">{item.unit} · demo price</span>
           </p>
         )}
         {unverified ? (
-          <p className="text-xs text-slate-500">Accessibility not yet mapped ({item.source || "open data"})</p>
+          <p className="text-xs text-zinc-500">Accessibility not yet mapped ({item.source || "open data"})</p>
         ) : (
-          <p className="text-sm text-slate-700">
-            Accessibility score: <b className="text-teal-800">{accessibilityScore(item.accessibility)}/100</b>
-            {m !== null && <> · Match for you: <b className="text-emerald-700">{m}%</b></>}
+          <p className="text-sm text-zinc-300">
+            Accessibility score: <b className="text-sky-300">{accessibilityScore(item.accessibility)}/100</b>
+            {m !== null && <> · Match for you: <b className="text-emerald-400">{m}%</b></>}
           </p>
         )}
         {have.length > 0 && (
           <ul className="flex flex-wrap gap-1.5">
             {have.slice(0, 4).map((k) => (
-              <li key={k} className="text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-full px-2.5 py-0.5">
+              <li key={k} className="text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-400/20 rounded-full px-2.5 py-0.5">
                 ✓ {FEATURES[k]}
               </li>
             ))}
           </ul>
         )}
         <div className="mt-auto flex gap-2 pt-3">
-          <Link to={`/${kind}/${item.id}`} className="flex-1 text-center rounded-xl bg-teal-700 text-white py-2.5 font-semibold hover:bg-teal-800 shadow-xs">
+          <Link to={`/${kind}/${item.id}`} className="flex-1 text-center rounded-xl bg-linear-to-r from-sky-500 to-emerald-500 text-zinc-950 py-2.5 font-semibold hover:brightness-110 shadow-xs">
             View details
           </Link>
           <button
             onClick={() => toggleFav(key)}
             aria-pressed={on}
             aria-label={(on ? "Remove from" : "Add to") + " favorites: " + item.name}
-            className={`rounded-xl border px-3.5 text-xl ${
-              on ? "border-rose-300 bg-rose-50 text-rose-600" : "border-slate-300 text-slate-600 hover:bg-slate-50"
+            className={`rounded-xl border px-3.5 text-xl cursor-pointer ${
+              on ? "border-rose-400/40 bg-rose-500/15 text-rose-400" : "border-white/15 bg-white/5 text-zinc-300 hover:bg-white/10"
             }`}
           >
             {on ? "♥" : "♡"}
